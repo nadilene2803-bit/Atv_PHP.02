@@ -1,0 +1,40 @@
+<form action="" method="POST"> <label for="ambiente">Tamanho do Ambiente:</label>
+    <select name="ambiente" id="ambiente" required>
+        <option value="">-- Selecione --</option>
+        <option value="residencial">Casa / Apartamento</option>
+        <option value="pequeno_escritorio">Pequeno Escritório (Até 15 pessoas)</option>
+        <option value="data_center">Data Center Corporativo</option>
+    </select>
+    <br><br>
+    <button type="submit">Ver Recomendação</button>
+</form>
+
+<hr> <?php
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $ambiente = $_POST['ambiente'];
+
+    echo "<h2>Resultado da Consultoria ConectaJá</h2>";
+    
+    switch ($ambiente) {
+        case "residencial":
+            echo "<strong>Equipamento Indicado:</strong> Roteador Wireless (SOHO).<br>";
+            echo "<em>Descrição:</em> Ideal para uso doméstico.";
+            break;
+
+        case "pequeno_escritorio":
+            echo "<strong>Equipamento Indicado:</strong> Switch Gerenciável de 24 Portas.<br>";
+            echo "<em>Descrição:</em> Foco em estabilidade para computadores via cabo.";
+            break;
+
+        case "data_center":
+            echo "<strong>Equipamento Indicado:</strong> Roteador de Borda e Switch Layer 3.<br>";
+            echo "<em>Descrição:</em> Alta capacidade e roteamento avançado.";
+            break;
+
+        default:
+            echo "<strong>Erro:</strong> Seleção inválida.";
+            break;
+    }
+} 
+?>
